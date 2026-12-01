@@ -1,14 +1,15 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Mail, Phone, MapPin, Send, Github, Linkedin, CheckCircle, AlertCircle } from 'lucide-react';
-import emailjs from 'emailjs-com';
+import { Mail, Phone, MapPin, Send, CheckCircle, AlertCircle } from 'lucide-react';
+import emailjs from '@emailjs/browser';
+import { GitHubIcon, LinkedInIcon, GitLabIcon } from './BrandIcons';
 
 const Contact: React.FC = () => {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     subject: '',
-    message: ''
+    message: '',
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
@@ -16,7 +17,7 @@ const Contact: React.FC = () => {
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFormData({
       ...formData,
-      [e.target.name]: e.target.value
+      [e.target.name]: e.target.value,
     });
   };
 
@@ -26,18 +27,17 @@ const Contact: React.FC = () => {
     setSubmitStatus('idle');
 
     try {
-      // Replace these with your actual EmailJS configuration
       await emailjs.send(
-        'service_id5e57o', // Replace with your EmailJS service ID
-        'template_xc9muvq', // Replace with your EmailJS template ID
+        'service_id5e57o',
+        'template_xc9muvq',
         {
           from_name: formData.name,
           from_email: formData.email,
           subject: formData.subject,
           message: formData.message,
-          to_email: 'dasachinthana@gmail.com'
+          to_email: 'dasachinthana@gmail.com',
         },
-        'PHF4dcaKibVLr0zaH' // Replace with your EmailJS public key
+        'PHF4dcaKibVLr0zaH'
       );
 
       setSubmitStatus('success');
@@ -56,37 +56,43 @@ const Contact: React.FC = () => {
       label: 'Email',
       value: 'dasachinthana@gmail.com',
       href: 'mailto:dasachinthana@gmail.com',
-      color: 'text-blue-600 dark:text-blue-400'
+      color: 'text-blue-600 dark:text-blue-400',
     },
     {
       icon: Phone,
       label: 'Phone',
       value: '+94 70 322 2635',
       href: 'tel:+94703222635',
-      color: 'text-emerald-600 dark:text-emerald-400'
+      color: 'text-emerald-600 dark:text-emerald-400',
     },
     {
       icon: MapPin,
       label: 'Location',
       value: 'Matugama, Sri Lanka',
       href: '#',
-      color: 'text-orange-600 dark:text-orange-400'
-    }
+      color: 'text-orange-600 dark:text-orange-400',
+    },
   ];
 
   const socialLinks = [
     {
-      icon: Github,
+      icon: GitHubIcon,
       label: 'GitHub',
       href: 'https://github.com/AshenSachinthana',
-      color: 'hover:text-gray-700 dark:hover:text-gray-300'
+      color: 'hover:text-gray-700 dark:hover:text-gray-300',
     },
     {
-      icon: Linkedin,
+      icon: LinkedInIcon,
       label: 'LinkedIn',
-      href: 'www.linkedin.com/in/ashen-sachinthana',
-      color: 'hover:text-blue-600 dark:hover:text-blue-400'
-    }
+      href: 'https://www.linkedin.com/in/ashen-sachinthana',
+      color: 'hover:text-blue-600 dark:hover:text-blue-400',
+    },
+    {
+      icon: GitLabIcon,
+      label: 'GitLab',
+      href: 'https://gitlab.com/AshenSachinthana',
+      color: 'hover:text-orange-600 dark:hover:text-orange-400',
+    },
   ];
 
   const containerVariants = {
@@ -94,14 +100,14 @@ const Contact: React.FC = () => {
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.1
-      }
-    }
+        staggerChildren: 0.1,
+      },
+    },
   };
 
   const itemVariants = {
     hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0 }
+    visible: { opacity: 1, y: 0 },
   };
 
   return (
@@ -118,14 +124,17 @@ const Contact: React.FC = () => {
             variants={itemVariants}
             className="text-3xl sm:text-4xl font-bold mb-4"
           >
-            Get In <span className="bg-gradient-to-r from-blue-600 to-emerald-600 bg-clip-text text-transparent">Touch</span>
+            Get In{' '}
+            <span className="bg-gradient-to-r from-blue-600 to-emerald-600 bg-clip-text text-transparent">
+              Touch
+            </span>
           </motion.h2>
           <motion.p
             variants={itemVariants}
             className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto"
           >
-            I'm always interested in new opportunities and exciting projects. 
-            Let's discuss how we can work together!
+            Open to AI Engineering, Cloud &amp; Serverless, and Full Stack Software Engineering
+            opportunities. Let's connect!
           </motion.p>
         </motion.div>
 
@@ -151,7 +160,9 @@ const Contact: React.FC = () => {
                     whileHover={{ x: 5, scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
                   >
-                    <div className={`p-3 rounded-lg bg-gray-100 dark:bg-slate-700 ${info.color} group-hover:scale-110 transition-transform duration-200`}>
+                    <div
+                      className={`p-3 rounded-lg bg-gray-100 dark:bg-slate-700 ${info.color} group-hover:scale-110 transition-transform duration-200`}
+                    >
                       <info.icon className="h-6 w-6" />
                     </div>
                     <div>
@@ -169,9 +180,7 @@ const Contact: React.FC = () => {
 
             {/* Social Links */}
             <motion.div variants={itemVariants}>
-              <h4 className="text-xl font-bold mb-4 text-gray-900 dark:text-white">
-                Follow Me
-              </h4>
+              <h4 className="text-xl font-bold mb-4 text-gray-900 dark:text-white">Follow Me</h4>
               <div className="flex gap-4">
                 {socialLinks.map((social) => (
                   <motion.a
@@ -179,6 +188,7 @@ const Contact: React.FC = () => {
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
+                    aria-label={social.label}
                     className={`p-4 bg-white dark:bg-slate-800 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 text-gray-600 dark:text-gray-400 ${social.color}`}
                     whileHover={{ y: -5, scale: 1.1 }}
                     whileTap={{ scale: 0.9 }}
@@ -198,13 +208,13 @@ const Contact: React.FC = () => {
                 Current Availability
               </h4>
               <p className="text-gray-600 dark:text-gray-400 mb-4">
-                I'm currently open to new opportunities, particularly in DevOps engineering, 
-                cloud computing, and full-stack development roles.
+                Open to impactful roles and collaborations in AI Engineering (Voice AI, RAG,
+                Agentic Workflows), Cloud &amp; Serverless Architecture, and Full Stack Development.
               </p>
               <div className="flex items-center gap-2">
                 <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
                 <span className="text-sm font-medium text-green-600 dark:text-green-400">
-                  Available for new projects
+                  Available for new opportunities
                 </span>
               </div>
             </motion.div>
@@ -255,7 +265,10 @@ const Contact: React.FC = () => {
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="grid sm:grid-cols-2 gap-6">
                   <motion.div variants={itemVariants}>
-                    <label htmlFor="name" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                    <label
+                      htmlFor="name"
+                      className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
+                    >
                       Full Name *
                     </label>
                     <input
@@ -271,7 +284,10 @@ const Contact: React.FC = () => {
                   </motion.div>
 
                   <motion.div variants={itemVariants}>
-                    <label htmlFor="email" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                    <label
+                      htmlFor="email"
+                      className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
+                    >
                       Email Address *
                     </label>
                     <input
@@ -288,7 +304,10 @@ const Contact: React.FC = () => {
                 </div>
 
                 <motion.div variants={itemVariants}>
-                  <label htmlFor="subject" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                  <label
+                    htmlFor="subject"
+                    className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
+                  >
                     Subject *
                   </label>
                   <input
@@ -304,7 +323,10 @@ const Contact: React.FC = () => {
                 </motion.div>
 
                 <motion.div variants={itemVariants}>
-                  <label htmlFor="message" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                  <label
+                    htmlFor="message"
+                    className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2"
+                  >
                     Message *
                   </label>
                   <textarea

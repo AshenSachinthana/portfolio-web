@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { GraduationCap, Briefcase, Heart, Target } from 'lucide-react';
+import { Brain, Cloud, Code2, Target } from 'lucide-react';
 
 const About: React.FC = () => {
   const containerVariants = {
@@ -8,14 +8,14 @@ const About: React.FC = () => {
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.2
-      }
-    }
+        staggerChildren: 0.2,
+      },
+    },
   };
 
   const itemVariants = {
     hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0 }
+    visible: { opacity: 1, y: 0 },
   };
 
   return (
@@ -32,13 +32,17 @@ const About: React.FC = () => {
             variants={itemVariants}
             className="text-3xl sm:text-4xl font-bold mb-4"
           >
-            About <span className="bg-gradient-to-r from-blue-600 to-emerald-600 bg-clip-text text-transparent">Me</span>
+            About{' '}
+            <span className="bg-gradient-to-r from-blue-600 to-emerald-600 bg-clip-text text-transparent">
+              Me
+            </span>
           </motion.h2>
           <motion.p
             variants={itemVariants}
             className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto"
           >
-            Passionate about technology and always eager to learn new things
+            Turning cutting-edge AI, cloud serverless systems, and full-stack engineering into
+            reliable, business-ready products
           </motion.p>
         </motion.div>
 
@@ -55,29 +59,30 @@ const About: React.FC = () => {
               variants={itemVariants}
               className="text-lg leading-relaxed text-gray-700 dark:text-gray-300"
             >
-              I'm a dedicated Computer Science graduate at the University of Colombo School of Computing, 
-              with a strong passion for DevOps, cloud computing, and system automation. My journey in 
-              technology has been driven by curiosity and a desire to build efficient, scalable solutions.
+              I'm a Computer Science graduate from the University of Colombo School of Computing
+              (UCSC) working at the intersection of AI engineering, cloud architecture, and full
+              stack software development. I take full ownership of the delivery lifecycle—from
+              gathering requirements directly with clients to designing, testing, and deploying
+              production systems.
             </motion.p>
-            
+
             <motion.p
               variants={itemVariants}
               className="text-lg leading-relaxed text-gray-700 dark:text-gray-300"
             >
-              Currently working as a Full Stack Developer at Panaceata, I design and implement scalable
-              SaaS applications with multi-tenant architectures, feature flag systems, and comprehensive
-              logging & monitoring solutions. My expertise spans across AWS cloud services, containerization,
-              CI/CD optimization, and building enterprise-grade observability platforms.
+              At Deltone Solutions (Remote, Australia) and Panaceata (Colombo), I have built
+              real-time AI telephony and voice assistants using LiveKit, Amazon Bedrock, Hume AI,
+              ElevenLabs, and Twilio, alongside serverless AWS invoice extraction pipelines (Lambda,
+              S3, SES) and legacy ASP.NET-to-Next.js CRM migrations with 3CX and Xero integrations.
             </motion.p>
-            
+
             <motion.p
               variants={itemVariants}
               className="text-lg leading-relaxed text-gray-700 dark:text-gray-300"
             >
-              Beyond my professional work, I enjoy working on personal projects that challenge me 
-              to learn new technologies and solve real-world problems. From building full-stack 
-              web applications to implementing system administration solutions, I'm always looking 
-              for opportunities to grow and contribute to meaningful projects.
+              Across full stack engineering, I architect multi-tenant ERP platforms, e-commerce
+              applications, custom MCP servers, and RAG workflows backed by PostgreSQL, Microsoft
+              SQL Server, Playwright end-to-end tests, Jest unit suites, and automated CI/CD.
             </motion.p>
           </motion.div>
 
@@ -96,13 +101,14 @@ const About: React.FC = () => {
             >
               <div className="flex items-center mb-4">
                 <div className="p-3 bg-blue-100 dark:bg-blue-900 rounded-lg">
-                  <GraduationCap className="h-6 w-6 text-blue-600 dark:text-blue-400" />
+                  <Brain className="h-6 w-6 text-blue-600 dark:text-blue-400" />
                 </div>
-                <h3 className="text-xl font-semibold ml-4">Education</h3>
+                <h3 className="text-xl font-semibold ml-4">AI &amp; Voice Systems</h3>
               </div>
               <p className="text-gray-600 dark:text-gray-400">
-                Computer Science at University of Colombo School of Computing, 
-                building a strong foundation in software engineering and system design.
+                Production Voice AI agents, RAG architectures, LangChain/LangGraph workflows, and
+                custom MCP servers built with LiveKit, Amazon Bedrock, Hume AI, ElevenLabs, and
+                OpenAI.
               </p>
             </motion.div>
 
@@ -113,13 +119,13 @@ const About: React.FC = () => {
             >
               <div className="flex items-center mb-4">
                 <div className="p-3 bg-emerald-100 dark:bg-emerald-900 rounded-lg">
-                  <Briefcase className="h-6 w-6 text-emerald-600 dark:text-emerald-400" />
+                  <Cloud className="h-6 w-6 text-emerald-600 dark:text-emerald-400" />
                 </div>
-                <h3 className="text-xl font-semibold ml-4">Experience</h3>
+                <h3 className="text-xl font-semibold ml-4">Cloud &amp; Serverless</h3>
               </div>
               <p className="text-gray-600 dark:text-gray-400">
-                Full Stack Developer at Panaceata, specializing in multi-tenant SaaS architecture,
-                feature flag systems, logging & monitoring platforms, and cloud infrastructure optimization.
+                Event-driven AWS serverless architectures using Lambda, S3, SES, SQS, ECS,
+                CloudFormation, and Cognito, paired with Docker, Terraform, and CI/CD pipelines.
               </p>
             </motion.div>
 
@@ -130,13 +136,14 @@ const About: React.FC = () => {
             >
               <div className="flex items-center mb-4">
                 <div className="p-3 bg-orange-100 dark:bg-orange-900 rounded-lg">
-                  <Heart className="h-6 w-6 text-orange-600 dark:text-orange-400" />
+                  <Code2 className="h-6 w-6 text-orange-600 dark:text-orange-400" />
                 </div>
-                <h3 className="text-xl font-semibold ml-4">Passion</h3>
+                <h3 className="text-xl font-semibold ml-4">Full Stack Delivery</h3>
               </div>
               <p className="text-gray-600 dark:text-gray-400">
-                Passionate about automation, cloud technologies, and building systems 
-                that make developers' lives easier and more productive.
+                End-to-end web and mobile platforms with Next.js, React, Angular, NestJS, and
+                Spring Boot, backed by multi-tenant feature flagging, audit systems, and Playwright
+                plus Jest QA.
               </p>
             </motion.div>
 
@@ -149,11 +156,11 @@ const About: React.FC = () => {
                 <div className="p-3 bg-purple-100 dark:bg-purple-900 rounded-lg">
                   <Target className="h-6 w-6 text-purple-600 dark:text-purple-400" />
                 </div>
-                <h3 className="text-xl font-semibold ml-4">Goals</h3>
+                <h3 className="text-xl font-semibold ml-4">Role Focus</h3>
               </div>
               <p className="text-gray-600 dark:text-gray-400">
-                Aspiring to become a skilled DevOps engineer, contributing to innovative 
-                projects and helping organizations achieve their technical goals.
+                Focused on AI Engineer, Cloud Engineer, and Full Stack Software Engineer roles where
+                agentic automation, scalable cloud systems, and product ownership drive impact.
               </p>
             </motion.div>
           </motion.div>

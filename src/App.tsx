@@ -55,7 +55,7 @@ function App() {
         <footer className="bg-slate-100 dark:bg-slate-800 py-8">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <p className="text-sm text-gray-600 dark:text-gray-400">
-              © 2024 Ashen Sachinthana. All rights reserved.
+              © 2026 Ashen Sachinthana. All rights reserved.
             </p>
           </div>
         </footer>

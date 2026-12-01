@@ -75,7 +75,7 @@ const Header: React.FC = () => {
                 className={`transition-colors duration-200 ${
                   isScrolled || isMenuOpen
                     ? 'text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400'
-                    : 'text-white hover:text-blue-300'
+                    : 'text-gray-700 dark:text-gray-200 hover:text-blue-600 dark:hover:text-blue-400'
                 }`}
                 whileHover={{ y: -2 }}
                 whileTap={{ y: 0 }}
@@ -97,7 +97,7 @@ const Header: React.FC = () => {
               {isDark ? (
                 <Sun className="h-5 w-5 text-yellow-500" />
               ) : (
-                <Moon className={`h-5 w-5 ${isScrolled || isMenuOpen ? 'text-gray-700' : 'text-white'}`} />
+                <Moon className="h-5 w-5 text-gray-700" />
               )}
             </motion.button>
           </div>
@@ -117,7 +117,7 @@ const Header: React.FC = () => {
               {isDark ? (
                 <Sun className="h-5 w-5 text-yellow-500" />
               ) : (
-                <Moon className={`h-5 w-5 ${isScrolled || isMenuOpen ? 'text-gray-700 dark:text-gray-300' : 'text-white'}`} />
+                <Moon className="h-5 w-5 text-gray-700 dark:text-gray-300" />
               )}
             </motion.button>
             
@@ -126,7 +126,7 @@ const Header: React.FC = () => {
               className={`p-2 rounded-md transition-colors duration-200 ${
                 isScrolled || isMenuOpen
                   ? 'hover:bg-gray-100 dark:hover:bg-slate-800 text-gray-700 dark:text-gray-300'
-                  : 'hover:bg-white/10 text-white'
+                  : 'hover:bg-gray-100 dark:hover:bg-white/10 text-gray-700 dark:text-white'
               }`}
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.9 }}

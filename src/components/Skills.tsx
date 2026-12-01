@@ -1,57 +1,57 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Cloud, Code, Database, Settings, Server, GitBranch } from 'lucide-react';
+import { Brain, Cloud, Code, Database } from 'lucide-react';
 
 const Skills: React.FC = () => {
   const skillCategories = [
     {
-      icon: Cloud,
-      title: 'Cloud & DevOps',
+      icon: Brain,
+      title: 'AI & Voice Systems',
       color: 'blue',
       skills: [
-        { name: 'AWS (S3, EC2, Lambda)', level: 85 },
-        { name: 'Docker', level: 80 },
-        { name: 'Jenkins', level: 75 },
-        { name: 'CI/CD Pipelines', level: 80 },
-        { name: 'Linux Administration', level: 90 }
-      ]
+        { name: 'LiveKit / Twilio / Hume AI / ElevenLabs', level: 85 },
+        { name: 'LangChain / LangGraph / RAG', level: 85 },
+        { name: 'Amazon Bedrock / OpenAI / MCP', level: 85 },
+        { name: 'Prompt Engineering & Agentic AI', level: 90 },
+        { name: 'Document AI (pdfplumber / PyMuPDF / OCR)', level: 85 },
+      ],
+    },
+    {
+      icon: Cloud,
+      title: 'Cloud & DevOps',
+      color: 'emerald',
+      skills: [
+        { name: 'AWS (Lambda, S3, SES, SQS, EC2, ECS)', level: 90 },
+        { name: 'Docker & Containerization', level: 85 },
+        { name: 'CI/CD (GitHub Actions / GitLab CI)', level: 85 },
+        { name: 'Terraform & CloudFormation', level: 75 },
+        { name: 'Linux Administration & Nginx', level: 90 },
+      ],
     },
     {
       icon: Code,
-      title: 'Programming Languages',
-      color: 'emerald',
-      skills: [
-        { name: 'Python', level: 90 },
-        { name: 'JavaScript/TypeScript', level: 85 },
-        { name: 'Java', level: 80 },
-        { name: 'Bash Scripting', level: 85 },
-        { name: 'PHP', level: 75 }
-      ]
-    },
-    {
-      icon: Settings,
-      title: 'Frameworks & Tools',
+      title: 'Full Stack Development',
       color: 'orange',
       skills: [
-        { name: 'React/React Native', level: 85 },
-        { name: 'Node.js', level: 80 },
-        { name: 'Spring Boot', level: 75 },
-        { name: 'Git/GitHub', level: 90 },
-        { name: 'Apache/Nginx', level: 70 }
-      ]
+        { name: 'React / Next.js', level: 90 },
+        { name: 'Angular', level: 85 },
+        { name: 'Node.js / NestJS / Express.js', level: 90 },
+        { name: 'TypeScript / Python / Java', level: 90 },
+        { name: 'Spring Boot & React Native', level: 80 },
+      ],
     },
     {
       icon: Database,
-      title: 'Databases',
+      title: 'Databases & Testing',
       color: 'purple',
       skills: [
-        { name: 'PostgreSQL', level: 80 },
-        { name: 'MongoDB', level: 75 },
-        { name: 'MySQL', level: 85 },
-        { name: 'Redis', level: 60 },
-        { name: 'Database Design', level: 80 }
-      ]
-    }
+        { name: 'PostgreSQL', level: 90 },
+        { name: 'Microsoft SQL Server', level: 85 },
+        { name: 'MySQL & MongoDB', level: 85 },
+        { name: 'Playwright & Jest Testing', level: 85 },
+        { name: 'RESTful & SOAP APIs', level: 90 },
+      ],
+    },
   ];
 
   const containerVariants = {
@@ -59,14 +59,14 @@ const Skills: React.FC = () => {
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.1
-      }
-    }
+        staggerChildren: 0.1,
+      },
+    },
   };
 
   const itemVariants = {
     hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0 }
+    visible: { opacity: 1, y: 0 },
   };
 
   const getColorClasses = (color: string) => {
@@ -74,7 +74,7 @@ const Skills: React.FC = () => {
       blue: 'from-blue-500 to-blue-600',
       emerald: 'from-emerald-500 to-emerald-600',
       orange: 'from-orange-500 to-orange-600',
-      purple: 'from-purple-500 to-purple-600'
+      purple: 'from-purple-500 to-purple-600',
     };
     return colors[color as keyof typeof colors] || 'from-gray-500 to-gray-600';
   };
@@ -84,9 +84,12 @@ const Skills: React.FC = () => {
       blue: 'bg-blue-100 dark:bg-blue-900 text-blue-600 dark:text-blue-400',
       emerald: 'bg-emerald-100 dark:bg-emerald-900 text-emerald-600 dark:text-emerald-400',
       orange: 'bg-orange-100 dark:bg-orange-900 text-orange-600 dark:text-orange-400',
-      purple: 'bg-purple-100 dark:bg-purple-900 text-purple-600 dark:text-purple-400'
+      purple: 'bg-purple-100 dark:bg-purple-900 text-purple-600 dark:text-purple-400',
     };
-    return colors[color as keyof typeof colors] || 'bg-gray-100 dark:bg-gray-900 text-gray-600 dark:text-gray-400';
+    return (
+      colors[color as keyof typeof colors] ||
+      'bg-gray-100 dark:bg-gray-900 text-gray-600 dark:text-gray-400'
+    );
   };
 
   return (
@@ -103,13 +106,17 @@ const Skills: React.FC = () => {
             variants={itemVariants}
             className="text-3xl sm:text-4xl font-bold mb-4"
           >
-            Technical <span className="bg-gradient-to-r from-blue-600 to-emerald-600 bg-clip-text text-transparent">Skills</span>
+            Technical{' '}
+            <span className="bg-gradient-to-r from-blue-600 to-emerald-600 bg-clip-text text-transparent">
+              Skills
+            </span>
           </motion.h2>
           <motion.p
             variants={itemVariants}
             className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto"
           >
-            A comprehensive overview of my technical expertise and proficiency levels
+            A comprehensive overview of my technical expertise across AI engineering, cloud, and
+            full-stack development
           </motion.p>
         </motion.div>
 
@@ -151,10 +158,10 @@ const Skills: React.FC = () => {
                         initial={{ width: 0 }}
                         whileInView={{ width: `${skill.level}%` }}
                         viewport={{ once: true }}
-                        transition={{ 
-                          duration: 1, 
+                        transition={{
+                          duration: 1,
                           delay: categoryIndex * 0.2 + skillIndex * 0.1,
-                          ease: "easeOut"
+                          ease: 'easeOut',
                         }}
                       />
                     </div>
@@ -177,17 +184,28 @@ const Skills: React.FC = () => {
             variants={itemVariants}
             className="text-2xl font-bold text-center mb-8"
           >
-            Other Technologies & Tools
+            Other Technologies &amp; Tools
           </motion.h3>
-          
+
           <motion.div
             variants={itemVariants}
             className="flex flex-wrap justify-center gap-4"
           >
             {[
-              'Kubernetes', 'Terraform', 'Ansible', 'Jenkins', 'Docker',
-              'Bash Scripting', 'RabbitMQ', 'Squid Proxy', 'Keepalived', 'DHCP',
-              'System Hardening', 'Network Security', 'Backup Solutions'
+              'n8n Workflow Automation',
+              'Vector Databases',
+              '3CX API',
+              'Xero API',
+              'Tebra SOAP API',
+              'AWS Cognito',
+              'Claude Code',
+              'Amazon Q',
+              'Tailwind CSS',
+              'Multi-Tenant SaaS',
+              'Feature Flagging',
+              'Bash Scripting',
+              'PHP',
+              'Git / GitHub / GitLab',
             ].map((tech) => (
               <motion.span
                 key={tech}

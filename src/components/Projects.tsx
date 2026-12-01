@@ -1,16 +1,64 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ExternalLink, Github, Calendar, Tag, ChevronDown, ChevronUp } from 'lucide-react';
+import { ExternalLink, Calendar, ChevronDown, ChevronUp } from 'lucide-react';
+import { GitHubIcon, GitLabIcon } from './BrandIcons';
+
+interface Project {
+  id: number;
+  title: string;
+  description: string;
+  longDescription: string;
+  technologies: string[];
+  year: string;
+  category: string;
+  image: string;
+  githubUrl: string;
+  gitlabUrl?: string;
+  liveUrl: string;
+  featured: boolean;
+  features: string[];
+}
 
 const Projects: React.FC = () => {
   const [expandedProject, setExpandedProject] = useState<number | null>(null);
 
-  const projects = [
+  const projects: Project[] = [
     {
       id: 1,
+      title: 'Weather Application',
+      description:
+        'A Node.js weather application with dual CI/CD pipeline implementation and AWS cloud deployment.',
+      longDescription:
+        'A comprehensive weather application showcasing cloud deployment and CI/CD automation. Built with Node.js and integrated with weather APIs, deployed to AWS Elastic Beanstalk with dual GitLab CI/CD and GitHub Actions pipelines and HTTPS configuration.',
+      technologies: [
+        'Node.js',
+        'Weather API',
+        'AWS Elastic Beanstalk',
+        'GitLab CI/CD',
+        'GitHub Actions',
+        'SSL/HTTPS',
+      ],
+      year: '2025',
+      category: 'Cloud & DevOps',
+      image: '/assets/images/projects/WeatherApp.png',
+      githubUrl: 'https://github.com/AshenSachinthana/weather-app',
+      gitlabUrl: 'https://gitlab.com/AshenSachinthana/weather-app',
+      liveUrl: '',
+      featured: true,
+      features: [
+        'Real-time weather data retrieval based on user location input',
+        'Dual CI/CD pipeline implementation using GitLab CI/CD and GitHub Actions',
+        'Automated deployment to AWS Elastic Beanstalk with environment management',
+        'SSL certificate configuration for secure HTTPS communication',
+      ],
+    },
+    {
+      id: 2,
       title: 'CommuniCare',
-      description: 'A comprehensive citizen-government communication platform designed to streamline public service delivery and complaint management for Sri Lankan local councils.',
-      longDescription: 'CommuniCare is a full-stack e-governance platform that bridges the communication gap between citizens and local government bodies in Sri Lanka. The system enables citizens to submit complaints with visual evidence, schedule appointments with civil officers, request municipal services, and track progress transparently. Built with bilingual support (Sinhala/English), it modernizes traditional paper-based complaint systems and eliminates long waiting queues through efficient appointment scheduling.',
+      description:
+        'A local council management and citizen-government communication platform built with Spring Boot, React, React Native, and PostgreSQL.',
+      longDescription:
+        'CommuniCare is a full-stack e-governance platform developed as a third-year project that bridges the communication gap between citizens and local government bodies. Built with a Spring Boot backend, React web application, React Native mobile app, and PostgreSQL, it streamlines complaint submissions, civil officer appointment scheduling, and municipal service requests.',
       technologies: ['Spring Boot', 'React', 'React Native', 'PostgreSQL', 'JWT Authentication'],
       year: '2024',
       category: 'Full Stack',
@@ -22,141 +70,118 @@ const Projects: React.FC = () => {
         'Bilingual complaint submission system with multimedia support',
         'Real-time complaint tracking and status updates',
         'Appointment scheduling with civil officers and service providers',
-        'Multi-role access (Citizens, Civil Officers, Admins, Super Admin)',
-        'Municipal service requests and payment processing',
-        'Administrative dashboard for complaint management and reporting'
-      ]
-    },
-    {
-      id: 2,
-      title: 'Library Management System',
-      description: 'A modern library management system with advanced features for book cataloging and member management.',
-      longDescription: 'Built using the MERN stack, this system modernizes library operations with features like automated book tracking, member management, fine calculations, and comprehensive reporting dashboards.',
-      technologies: ['MongoDB', 'Express.js', 'React', 'Node.js', 'Material-UI'],
-      year: '2024',
-      category: 'Web App',
-      image: '/assets/images/projects/LibraryMS.png',
-      githubUrl: 'https://github.com/AshenSachinthana/LibraryMS',
-      liveUrl: '',
-      featured: true,
-      features: [
-        'Book cataloging and inventory management',
-        'Member registration and management',
-        'Book borrowing and return tracking',
-        'Automated fine calculation system',
-        'Advanced search and filtering',
-        'Comprehensive reporting dashboard'
-      ]
+        'Multi-role access across citizens, officers, and administrators',
+      ],
     },
     {
       id: 3,
-      title: 'Labora',
-      description: 'A laboratory management system for educational institutions to manage experiments and resources.',
-      longDescription: 'Labora streamlines laboratory operations in educational settings, providing tools for experiment scheduling, equipment management, and student progress tracking.',
-      technologies: ['PHP', 'MySQL', 'Bootstrap', 'JavaScript', 'Apache'],
-      year: '2023',
-      category: 'Web App',
-      image: 'https://images.pexels.com/photos/2280549/pexels-photo-2280549.jpeg?auto=compress&cs=tinysrgb&w=600',
-      githubUrl: 'https://github.com/AshenSachinthana/Labora',
+      title: 'Library Management System',
+      description:
+        'A MERN-stack library management system with book cataloging, member management, and reporting dashboards.',
+      longDescription:
+        'Built using the MERN stack, this system modernizes library operations with automated book tracking, member management, fine calculations, and comprehensive reporting dashboards.',
+      technologies: ['MongoDB', 'Express.js', 'React', 'Node.js', 'Material-UI'],
+      year: '2024',
+      category: 'Full Stack',
+      image: '/assets/images/projects/LibraryMS.png',
+      githubUrl: 'https://github.com/AshenSachinthana/LibraryMS',
       liveUrl: '',
       featured: false,
       features: [
-        'Laboratory scheduling system',
-        'Equipment inventory management',
-        'Student experiment tracking',
-        'Resource allocation optimization',
-        'Safety protocol management',
-        'Progress reporting tools'
-      ]
+        'Book cataloging and inventory management',
+        'Member registration and borrowing/return tracking',
+        'Automated fine calculation system',
+        'Comprehensive reporting dashboard',
+      ],
     },
     {
       id: 4,
-      title: 'Aora Meditation App',
-      description: 'A React Native mobile application focused on mindfulness and meditation practices.',
-      longDescription: 'Aora provides users with guided meditation sessions, breathing exercises, and mindfulness practices to improve mental well-being and reduce stress.',
+      title: 'Aora - Simple Meditation App',
+      description:
+        'A cross-platform React Native mobile application focused on meditation and mindfulness practice.',
+      longDescription:
+        'Aora provides users with guided meditation sessions, customizable timers, and progress tracking to support daily mindfulness practices across mobile devices.',
       technologies: ['React Native', 'Firebase', 'Audio APIs', 'AsyncStorage'],
-      year: '2024',
+      year: '2023',
       category: 'Mobile App',
-      image: 'https://images.pexels.com/photos/3822622/pexels-photo-3822622.jpeg?auto=compress&cs=tinysrgb&w=600',
+      image:
+        'https://images.pexels.com/photos/3822622/pexels-photo-3822622.jpeg?auto=compress&cs=tinysrgb&w=600',
       githubUrl: 'https://github.com/AshenSachinthana/Aora',
       liveUrl: '',
       featured: true,
       features: [
-        'Guided meditation sessions',
-        'Breathing exercise routines',
-        'Progress tracking and statistics',
+        'Guided meditation sessions and mindfulness audio playback',
         'Customizable meditation timers',
-        'Offline content availability',
-        'User preference personalization'
-      ]
+        'Progress tracking and usage statistics',
+        'Cross-platform mobile experience',
+      ],
     },
     {
       id: 5,
+      title: 'Labora',
+      description:
+        'A medical laboratory management system built from scratch without frameworks for appointment scheduling, test results, and patient records.',
+      longDescription:
+        'Created a medical laboratory management system from scratch using core web technologies (PHP, MySQL, JavaScript, HTML5, CSS3) without frameworks—covering appointment scheduling, test result management, and patient record tracking.',
+      technologies: ['PHP', 'MySQL', 'JavaScript', 'HTML5', 'CSS3'],
+      year: '2023',
+      category: 'Full Stack',
+      image:
+        'https://images.pexels.com/photos/2280549/pexels-photo-2280549.jpeg?auto=compress&cs=tinysrgb&w=600',
+      githubUrl: 'https://github.com/AshenSachinthana/Labora',
+      liveUrl: '',
+      featured: false,
+      features: [
+        'Appointment scheduling and lab workflow management',
+        'Test result management and reporting',
+        'Patient record tracking built on core PHP and MySQL',
+      ],
+    },
+    {
+      id: 6,
       title: 'ShopNest E-commerce',
-      description: 'A full-featured e-commerce platform with modern shopping cart and payment integration.',
-      longDescription: 'ShopNest is a comprehensive e-commerce solution featuring product management, shopping cart functionality, payment processing, and order tracking capabilities.',
+      description:
+        'A full-featured e-commerce platform with shopping cart, order tracking, and payment integration.',
+      longDescription:
+        'ShopNest is a full-stack e-commerce solution featuring product catalog management, shopping cart functionality, payment processing, and order tracking.',
       technologies: ['MongoDB', 'Express.js', 'React', 'Node.js', 'Stripe API'],
       year: '2023',
-      category: 'E-commerce',
-      image: 'https://images.pexels.com/photos/34577/pexels-photo.jpg?auto=compress&cs=tinysrgb&w=600',
+      category: 'Full Stack',
+      image:
+        'https://images.pexels.com/photos/34577/pexels-photo.jpg?auto=compress&cs=tinysrgb&w=600',
       githubUrl: 'https://github.com/AshenSachinthana/ShopNest',
       liveUrl: '',
       featured: false,
       features: [
         'Product catalog and management',
-        'Shopping cart and wishlist',
-        'Secure payment processing',
+        'Shopping cart, wishlist, and checkout flow',
         'Order tracking and history',
-        'User reviews and ratings',
-        'Admin dashboard for management'
-      ]
+        'Admin management dashboard',
+      ],
     },
-    {
-      id: 6,
-      title: 'Weather Application',
-      description: 'A Node.js weather application with dual CI/CD pipeline implementation and AWS cloud deployment.',
-      longDescription: 'A comprehensive weather application that showcases modern DevOps practices through dual CI/CD pipeline implementation. Built with Node.js and integrated with weather APIs, this project demonstrates proficiency in cloud deployment, automation, and continuous integration workflows. The application fetches real-time weather data based on user location input and is deployed across multiple platforms for learning and comparison purposes.',
-      technologies: ['Node.js', 'Weather API', 'AWS Elastic Beanstalk', 'GitLab CI/CD', 'GitHub Actions', 'SSL/HTTPS'],
-      year: '2025',
-      category: 'DevOps',
-      image: '/assets/images/projects/WeatherApp.png',
-      githubUrl: 'https://github.com/AshenSachinthana/weather-app',
-      gitlabUrl: 'https://gitlab.com/AshenSachinthana/weather-app',
-      liveUrl: '',
-      featured: true,
-      features: [
-        'Real-time weather data retrieval based on user location input',
-        'Dual CI/CD pipeline implementation using both GitLab CI/CD and GitHub Actions',
-        'Automated deployment to AWS Elastic Beanstalk with environment management',
-        'SSL certificate configuration for secure HTTPS communication',
-        'Cross-platform deployment comparison and learning experience',
-        'Infrastructure as Code practices and automated testing integration'
-      ]
-    }
   ];
 
-  const categories = ['All', 'Full Stack', 'Web App', 'Mobile App', 'E-commerce', 'DevOps'];
+  const categories = ['All', 'Cloud & DevOps', 'Full Stack', 'Mobile App'];
   const [selectedCategory, setSelectedCategory] = useState('All');
 
-  const filteredProjects = selectedCategory === 'All' 
-    ? projects 
-    : projects.filter(project => project.category === selectedCategory);
-
-  const featuredProjects = projects.filter(project => project.featured);
+  const filteredProjects =
+    selectedCategory === 'All'
+      ? projects
+      : projects.filter((project) => project.category === selectedCategory);
 
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.1
-      }
-    }
+        staggerChildren: 0.1,
+      },
+    },
   };
 
   const itemVariants = {
     hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0 }
+    visible: { opacity: 1, y: 0 },
   };
 
   const toggleProject = (projectId: number) => {
@@ -177,13 +202,16 @@ const Projects: React.FC = () => {
             variants={itemVariants}
             className="text-3xl sm:text-4xl font-bold mb-4"
           >
-            Featured <span className="bg-gradient-to-r from-blue-600 to-emerald-600 bg-clip-text text-transparent">Projects</span>
+            Featured{' '}
+            <span className="bg-gradient-to-r from-blue-600 to-emerald-600 bg-clip-text text-transparent">
+              Projects
+            </span>
           </motion.h2>
           <motion.p
             variants={itemVariants}
             className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto"
           >
-            A showcase of my development projects and technical capabilities
+            A showcase of my cloud, full-stack, and mobile development projects
           </motion.p>
         </motion.div>
 
@@ -214,10 +242,7 @@ const Projects: React.FC = () => {
         </motion.div>
 
         {/* Projects Grid */}
-        <motion.div
-          layout
-          className="grid md:grid-cols-2 lg:grid-cols-3 gap-8"
-        >
+        <motion.div layout className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           <AnimatePresence>
             {filteredProjects.map((project) => (
               <motion.div
@@ -251,11 +276,11 @@ const Projects: React.FC = () => {
                 </div>
 
                 <div className="p-6">
-                  <div className="flex items-center justify-between mb-3">
+                  <div className="flex items-center justify-between mb-3 gap-2">
                     <h3 className="text-xl font-bold text-gray-900 dark:text-white">
                       {project.title}
                     </h3>
-                    <div className="flex items-center gap-1 text-sm text-gray-500 dark:text-gray-400">
+                    <div className="flex items-center gap-1 text-sm text-gray-500 dark:text-gray-400 flex-shrink-0">
                       <Calendar className="h-4 w-4" />
                       <span>{project.year}</span>
                     </div>
@@ -288,11 +313,25 @@ const Projects: React.FC = () => {
                           href={project.githubUrl}
                           target="_blank"
                           rel="noopener noreferrer"
+                          aria-label={`${project.title} GitHub repository`}
                           className="p-2 bg-gray-100 dark:bg-slate-600 rounded-lg hover:bg-gray-200 dark:hover:bg-slate-500 transition-colors duration-200"
                           whileHover={{ scale: 1.1 }}
                           whileTap={{ scale: 0.9 }}
                         >
-                          <Github className="h-5 w-5" />
+                          <GitHubIcon className="h-5 w-5" />
+                        </motion.a>
+                      )}
+                      {project.gitlabUrl && (
+                        <motion.a
+                          href={project.gitlabUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`${project.title} GitLab repository`}
+                          className="p-2 bg-gray-100 dark:bg-slate-600 rounded-lg hover:bg-gray-200 dark:hover:bg-slate-500 transition-colors duration-200"
+                          whileHover={{ scale: 1.1 }}
+                          whileTap={{ scale: 0.9 }}
+                        >
+                          <GitLabIcon className="h-5 w-5" />
                         </motion.a>
                       )}
                       {project.liveUrl && (
@@ -300,6 +339,7 @@ const Projects: React.FC = () => {
                           href={project.liveUrl}
                           target="_blank"
                           rel="noopener noreferrer"
+                          aria-label={`${project.title} live demo`}
                           className="p-2 bg-gray-100 dark:bg-slate-600 rounded-lg hover:bg-gray-200 dark:hover:bg-slate-500 transition-colors duration-200"
                           whileHover={{ scale: 1.1 }}
                           whileTap={{ scale: 0.9 }}
@@ -311,7 +351,7 @@ const Projects: React.FC = () => {
 
                     <motion.button
                       onClick={() => toggleProject(project.id)}
-                      className="flex items-center gap-1 text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 transition-colors duration-200"
+                      className="flex items-center gap-1 text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 transition-colors duration-200 ml-auto"
                       whileHover={{ scale: 1.05 }}
                       whileTap={{ scale: 0.95 }}
                     >
@@ -343,7 +383,10 @@ const Projects: React.FC = () => {
                         </h4>
                         <ul className="space-y-1 mb-4">
                           {project.features.map((feature, index) => (
-                            <li key={index} className="text-sm text-gray-600 dark:text-gray-400 flex items-start gap-2">
+                            <li
+                              key={index}
+                              className="text-sm text-gray-600 dark:text-gray-400 flex items-start gap-2"
+                            >
                               <span className="w-1.5 h-1.5 bg-blue-600 rounded-full mt-2 flex-shrink-0"></span>
                               {feature}
                             </li>
@@ -384,12 +427,10 @@ const Projects: React.FC = () => {
             variants={itemVariants}
             className="bg-gradient-to-r from-blue-50 to-emerald-50 dark:from-slate-700 dark:to-slate-600 p-8 rounded-xl"
           >
-            <h3 className="text-2xl font-bold mb-4">
-              Interested in Collaborating?
-            </h3>
+            <h3 className="text-2xl font-bold mb-4">Interested in Collaborating?</h3>
             <p className="text-gray-600 dark:text-gray-400 mb-6 max-w-2xl mx-auto">
-              I'm always open to new opportunities and exciting projects. 
-              Let's discuss how we can work together to bring your ideas to life.
+              I'm always open to AI engineering, cloud architecture, and full-stack software
+              projects. Let's discuss how we can work together.
             </p>
             <motion.button
               onClick={() => {

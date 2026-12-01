@@ -1,20 +1,21 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Download, Mail, Github, Linkedin, MapPin, Phone,Gitlab } from 'lucide-react';
+import { Download, Mail, MapPin, Phone } from 'lucide-react';
+import { GitHubIcon, LinkedInIcon, GitLabIcon } from './BrandIcons';
+
+const ROLES = [
+  'AI Engineer',
+  'Full Stack Software Engineer',
+  'Cloud & Serverless Architect',
+  'Voice AI & Agentic Systems Builder',
+];
 
 const Hero: React.FC = () => {
   const [currentRole, setCurrentRole] = useState(0);
-  const roles = [
-    'Computer Science Graduate',
-    'DevOps Enthusiast',
-    'Cloud Computing Specialist',
-    'Full Stack Developer',
-    'System Administrator'
-  ];
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setCurrentRole((prev) => (prev + 1) % roles.length);
+      setCurrentRole((prev) => (prev + 1) % ROLES.length);
     }, 3000);
 
     return () => clearInterval(interval);
@@ -50,7 +51,7 @@ const Hero: React.FC = () => {
                   Ashen Sachinthana
                 </span>
               </motion.h1>
-              
+
               <motion.div
                 className="text-xl sm:text-2xl text-gray-600 dark:text-gray-400 h-8"
                 initial={{ opacity: 0 }}
@@ -65,7 +66,7 @@ const Hero: React.FC = () => {
                   transition={{ duration: 0.5 }}
                   className="inline-block"
                 >
-                  {roles[currentRole]}
+                  {ROLES[currentRole]}
                 </motion.span>
               </motion.div>
             </div>
@@ -76,8 +77,11 @@ const Hero: React.FC = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.6 }}
             >
-              Full Stack Developer with expertise in building scalable SaaS applications, multi-tenant architectures, and enterprise-grade observability solutions. I specialize in cloud infrastructure, CI/CD optimization, and modern DevOps practices using AWS and containerization technologies.
-              Computer Science graduate from the University of Colombo School of Computing with hands-on experience in feature flag systems, distributed logging & monitoring, and cloud-native development.
+              AI Engineer and Full Stack Software Engineer with production experience building
+              real-time Voice AI agents, LLM-powered applications, and AWS serverless automation
+              pipelines. Delivered AI telephony systems using LiveKit, Twilio, Hume AI, ElevenLabs,
+              and Amazon Bedrock alongside full-stack platforms in Next.js, React, Angular, and
+              NestJS.
             </motion.p>
 
             {/* Contact Info */}
@@ -117,7 +121,7 @@ const Hero: React.FC = () => {
                 <Mail className="w-5 h-5 mr-2" />
                 Get In Touch
               </motion.button>
-              
+
               <motion.a
                 href="https://drive.google.com/file/d/1EOcnfVVpwDfmWhHOsHSdxtjPU0NlwIT7/view?usp=sharing"
                 target="_blank"
@@ -142,31 +146,34 @@ const Hero: React.FC = () => {
                 href="https://github.com/AshenSachinthana"
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label="GitHub"
                 className="p-3 rounded-full bg-gray-100 dark:bg-slate-800 hover:bg-gray-200 dark:hover:bg-slate-700 transition-colors duration-200"
                 whileHover={{ scale: 1.1, y: -2 }}
                 whileTap={{ scale: 0.9 }}
               >
-                <Github className="w-6 h-6" />
+                <GitHubIcon className="w-6 h-6" />
               </motion.a>
               <motion.a
-                href="www.linkedin.com/in/ashen-sachinthana"
+                href="https://www.linkedin.com/in/ashen-sachinthana"
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label="LinkedIn"
                 className="p-3 rounded-full bg-gray-100 dark:bg-slate-800 hover:bg-gray-200 dark:hover:bg-slate-700 transition-colors duration-200"
                 whileHover={{ scale: 1.1, y: -2 }}
                 whileTap={{ scale: 0.9 }}
               >
-                <Linkedin className="w-6 h-6" />
+                <LinkedInIcon className="w-6 h-6" />
               </motion.a>
               <motion.a
                 href="https://gitlab.com/AshenSachinthana"
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label="GitLab"
                 className="p-3 rounded-full bg-gray-100 dark:bg-slate-800 hover:bg-gray-200 dark:hover:bg-slate-700 transition-colors duration-200"
                 whileHover={{ scale: 1.1, y: -2 }}
                 whileTap={{ scale: 0.9 }}
               >
-                <Gitlab className="w-6 h-6" />
+                <GitLabIcon className="w-6 h-6" />
               </motion.a>
             </motion.div>
           </motion.div>
@@ -192,22 +199,22 @@ const Hero: React.FC = () => {
                   />
                 </div>
               </motion.div>
-              
+
               {/* Floating Elements */}
               <motion.div
-                className="absolute -top-4 -right-4 w-20 h-20 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold text-sm"
+                className="absolute -top-4 -right-4 w-20 h-20 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold text-xs text-center shadow-lg"
                 animate={{ y: [-10, 10, -10] }}
-                transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+                transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
               >
-                AWS
+                AI &amp; LLM
               </motion.div>
-              
+
               <motion.div
-                className="absolute -bottom-4 -left-4 w-16 h-16 bg-emerald-600 rounded-full flex items-center justify-center text-white font-bold text-xs"
+                className="absolute -bottom-4 -left-4 w-20 h-20 bg-emerald-600 rounded-full flex items-center justify-center text-white font-bold text-xs text-center shadow-lg"
                 animate={{ y: [10, -10, 10] }}
-                transition={{ duration: 3, repeat: Infinity, ease: "easeInOut", delay: 1.5 }}
+                transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut', delay: 1.5 }}
               >
-                DevOps
+                AWS Cloud
               </motion.div>
             </div>
           </motion.div>

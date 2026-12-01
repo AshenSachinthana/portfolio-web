@@ -1,42 +1,55 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { GraduationCap, Calendar, MapPin, Award, Trophy } from 'lucide-react';
+import { GraduationCap, Calendar, MapPin, Award, Users, Megaphone } from 'lucide-react';
 
 const Education: React.FC = () => {
   const education = [
     {
       degree: 'Bachelor of Science in Computer Science',
-      institution: 'University of Colombo School of Computing',
+      institution: 'University of Colombo School of Computing (UCSC)',
       location: 'Colombo, Sri Lanka',
-      period: '2021 - Present',
-      description: 'Specializing in software engineering, system design, and computer networks. Maintaining strong academic performance while actively participating in programming competitions and tech communities.',
+      period: '2021 - 2025',
+      description:
+        'Completed undergraduate studies in Computer Science, building a strong foundation in software engineering, artificial intelligence, system design, databases, and computer networks.',
       highlights: [
         'Data Structures & Algorithms',
         'Software Engineering',
         'Database Systems',
         'Computer Networks',
         'Operating Systems',
-        'Web Technologies'
-      ]
-    }
+        'Web Technologies',
+      ],
+    },
+    {
+      degree: 'General Certificate of Education - A/L & O/L',
+      institution: 'Prince of Wales College',
+      location: 'Moratuwa, Sri Lanka',
+      period: '2010 - 2019',
+      description:
+        'Completed primary and secondary education with active leadership roles across student governance and scouting.',
+      highlights: ['GCE Advanced Level', 'GCE Ordinary Level'],
+    },
   ];
 
-  const achievements = [
+  const leadership = [
     {
-      title: 'AWS Certified Cloud Practitioner',
-      year: '2024',
-      icon: Award
+      role: 'Digital Media Manager',
+      organization: 'CompSoc - Computing Society, UCSC',
+      period: '2023 - 2025',
+      icon: Megaphone,
     },
     {
-      title: 'Hackathon Winner - Best Innovation',
-      year: '2023',
-      icon: Trophy
+      role: 'Active Member',
+      organization: 'IEEE Student Branch & Rotaract Club, UCSC',
+      period: '2022 - 2025',
+      icon: Users,
     },
     {
-      title: 'Programming Competition Participant',
-      year: '2022-2024',
-      icon: Award
-    }
+      role: 'Deputy Head Prefect & President Scout',
+      organization: 'Prince of Wales College, Moratuwa',
+      period: '2018 - 2019',
+      icon: Award,
+    },
   ];
 
   const containerVariants = {
@@ -44,14 +57,14 @@ const Education: React.FC = () => {
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.2
-      }
-    }
+        staggerChildren: 0.2,
+      },
+    },
   };
 
   const itemVariants = {
     hidden: { opacity: 0, x: -20 },
-    visible: { opacity: 1, x: 0 }
+    visible: { opacity: 1, x: 0 },
   };
 
   return (
@@ -68,13 +81,15 @@ const Education: React.FC = () => {
             variants={itemVariants}
             className="text-3xl sm:text-4xl font-bold mb-4"
           >
-            <span className="bg-gradient-to-r from-blue-600 to-emerald-600 bg-clip-text text-transparent">Education</span>
+            <span className="bg-gradient-to-r from-blue-600 to-emerald-600 bg-clip-text text-transparent">
+              Education
+            </span>
           </motion.h2>
           <motion.p
             variants={itemVariants}
             className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto"
           >
-            Academic background and continuous learning journey
+            Academic background and campus leadership involvement
           </motion.p>
         </motion.div>
 
@@ -84,7 +99,7 @@ const Education: React.FC = () => {
             <motion.div
               initial="hidden"
               whileInView="visible"
-              viewport={{ once: true, amount: 0.3 }}
+              viewport={{ once: true, amount: 0.2 }}
               variants={containerVariants}
               className="space-y-8"
             >
@@ -95,7 +110,7 @@ const Education: React.FC = () => {
                   className="relative pl-8 border-l-2 border-blue-200 dark:border-blue-800"
                 >
                   <div className="absolute w-4 h-4 bg-blue-600 rounded-full -left-2 top-2"></div>
-                  
+
                   <motion.div
                     className="bg-white dark:bg-slate-700 p-6 rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300"
                     whileHover={{ y: -5 }}
@@ -113,7 +128,7 @@ const Education: React.FC = () => {
                         <GraduationCap className="h-6 w-6 text-blue-600 dark:text-blue-400" />
                       </div>
                     </div>
-                    
+
                     <div className="flex flex-wrap gap-4 mb-4 text-sm text-gray-600 dark:text-gray-400">
                       <div className="flex items-center gap-1">
                         <Calendar className="h-4 w-4" />
@@ -124,14 +139,14 @@ const Education: React.FC = () => {
                         <span>{edu.location}</span>
                       </div>
                     </div>
-                    
+
                     <p className="text-gray-700 dark:text-gray-300 mb-4 leading-relaxed">
                       {edu.description}
                     </p>
-                    
+
                     <div>
                       <h4 className="font-semibold mb-2 text-gray-900 dark:text-white">
-                        Key Subjects:
+                        Focus Areas:
                       </h4>
                       <div className="flex flex-wrap gap-2">
                         {edu.highlights.map((subject) => (
@@ -150,7 +165,7 @@ const Education: React.FC = () => {
             </motion.div>
           </div>
 
-          {/* Achievements */}
+          {/* Leadership & Involvement */}
           <div>
             <motion.div
               initial="hidden"
@@ -158,31 +173,31 @@ const Education: React.FC = () => {
               viewport={{ once: true, amount: 0.3 }}
               variants={containerVariants}
             >
-              <motion.h3
-                variants={itemVariants}
-                className="text-2xl font-bold mb-6"
-              >
-                Achievements
+              <motion.h3 variants={itemVariants} className="text-2xl font-bold mb-6">
+                Leadership &amp; Involvement
               </motion.h3>
-              
+
               <div className="space-y-4">
-                {achievements.map((achievement, index) => (
+                {leadership.map((item) => (
                   <motion.div
-                    key={index}
+                    key={item.role}
                     variants={itemVariants}
                     className="bg-white dark:bg-slate-700 p-4 rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300"
                     whileHover={{ x: 5 }}
                   >
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-start gap-3">
                       <div className="p-2 bg-emerald-100 dark:bg-emerald-900 rounded-lg">
-                        <achievement.icon className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
+                        <item.icon className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
                       </div>
                       <div>
                         <h4 className="font-semibold text-gray-900 dark:text-white">
-                          {achievement.title}
+                          {item.role}
                         </h4>
-                        <p className="text-sm text-gray-600 dark:text-gray-400">
-                          {achievement.year}
+                        <p className="text-sm text-blue-600 dark:text-blue-400 font-medium">
+                          {item.organization}
+                        </p>
+                        <p className="text-xs text-gray-600 dark:text-gray-400 mt-1">
+                          {item.period}
                         </p>
                       </div>
                     </div>
